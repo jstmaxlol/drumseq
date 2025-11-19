@@ -9,6 +9,8 @@ TMPDIR=$(mktemp -d)
 KITDIR=""
 
 usage() {
+    command -v figlet >/dev/null 2>&1 && figlet drumseq || printf "==drumseq==\n===========\n"
+    echo "dmsq version 01110 (14)"
     echo "usage: drumseq [options] [pattern]"
     echo
     echo "options:"
