@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-BPM=120
+BPM=160
 LOOP=0
 VERBOSE=0
 SEQ_PRE=()
@@ -10,7 +10,7 @@ KITDIR=""
 
 usage() {
     command -v figlet >/dev/null 2>&1 && figlet drumseq || printf "==drumseq==\n===========\n"
-    echo "dmsq version 01110 (14)"
+
     echo "usage: drumseq [options] [pattern]"
     echo
     echo "options:"
@@ -20,10 +20,10 @@ usage() {
     echo "  -d DIR       use drum kit from DIR instead of generating sounds"
     echo
     echo "pattern elements:"
-    echo "  k   kick"
-    echo "  s   snare"
-    echo "  ch  closed hi-hat"
-    echo "  h  open hi-hat"
+    echo "  k   kick            (kick.wav)"
+    echo "  s   snare           (snare.wav)"
+    echo "  ch  closed hi-hat   (chihat.wav)"
+    echo "  h   open hi-hat     (ohihat.wav)"
     echo
     echo "notes:"
     echo "  press 'q' at any time to quit"
@@ -103,7 +103,7 @@ else
         synth 0.04 sine 180 fade 0 0.04 0.005 \
         synth 0.06 whitenoise band -n 1500 2500 fade 0 0.06 0 |
     sox - -n gain -n -3 "$TMPDIR/snare.wav"
-    sox -n -r 44100 -c 1 "$TMPDIR/ohihat.wav" synth $dur_h whitenoise highpass 7000 fade 0 0.4 0.3 0
+    sox -n -r 44100 -c 1 "$TMPDIR/ohihat.wav" synth $dur_h whitenoise highpass 7000 fade 0 0.4 0.3
     sox -n -r 44100 -c 1 "$TMPDIR/chihat.wav" synth $dur_ch whitenoise highpass 7000 fade 0 0.01 0
 
     DRUMS[k]="$TMPDIR/kick.wav"

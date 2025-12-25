@@ -11,10 +11,10 @@ usage: `drumseq [options] [pattern]`
 *  `-d DIR` : use drum kit from DIR instead of generating sounds
 
 #### pattern elements:
-* `k`   : kick
-* `s`   : snare
-* `ch`  : closed hi-hat
-* `h`   : open hi-hat
+* `k`   : kick            (kick.wav)
+* `s`   : snare           (snare.wav)
+* `ch`  : closed hi-hat   (chihat.wav)
+* `h`   : open hi-hat     (ohihat.wav)
 
 #### notes:
   press `q` at any time to quit
